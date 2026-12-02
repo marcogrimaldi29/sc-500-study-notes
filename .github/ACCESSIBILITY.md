@@ -24,7 +24,8 @@ about a barrier.
 - **Screen readers:** each page declares its language and uses landmarks for the header, navigation, main content and
   footer. The sidebar, the **On this page** outline, the previous/next links and the floating **Home** and **Back to
   top** buttons sit in labelled landmarks, the sidebar marks the page you're on, and icon-only buttons have text labels.
-  Headings follow in order without skipping levels.
+  When the sidebar is folded to an icon rail, its links keep their names for screen readers. Headings follow in order
+  without skipping levels.
 - **Images and diagrams:** every image has alt text, or an empty one if it's only decoration. Each diagram sits in a
   figure with a caption that sums up what it shows, and a screen reader announces that caption as the diagram's name. If
   JavaScript is off, you see the diagram's text definition instead of an empty box.
@@ -61,6 +62,11 @@ The first pass found these WCAG failures:
 It also found best-practice issues: footer headings that skipped levels, a floating button outside any landmark, empty
 table header cells and diagrams with no accessible name. All of them were fixed, and a re-check of the same pages,
 themes and widths found no violations.
+
+A follow-up the same day folded the sidebar to its icon rail, which the first pass hadn't tried. Folding hid each link's
+label from screen readers as well as from view, so every sidebar link was left without a name (**Link purpose, 2.4.4**,
+and **Name, role and value, 4.1.2**). The label is now hidden only visually, and a re-check of every page in both
+themes, with the rail folded as well as at the earlier widths, found no violations.
 
 Automated tools catch only part of what matters, so treat this as a self-assessment, not a guarantee.
 

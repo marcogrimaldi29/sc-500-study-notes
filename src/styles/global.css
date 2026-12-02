@@ -544,8 +544,15 @@ html[data-theme="light"] .theme-toggle .sun-icon .horizon { opacity: 0; }
    icon-only column inside a 320px drawer is unreadable and offers no way back. */
 @media (min-width: 981px) {
   .layout[data-sidebar="collapsed"] .sb-head .sb-title,
-  .layout[data-sidebar="collapsed"] .sb-group-label,
-  .layout[data-sidebar="collapsed"] .sb-text { display: none; }
+  .layout[data-sidebar="collapsed"] .sb-group-label { display: none; }
+  /* The label leaves the screen but stays in the accessibility tree, because
+     it is the link's only name: the badge is aria-hidden, so display: none
+     would leave every link in the folded rail without a name (WCAG 2.4.4,
+     4.1.2). Same technique as .visually-hidden. */
+  .layout[data-sidebar="collapsed"] .sb-text {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+  }
   .layout[data-sidebar="collapsed"] .sb-head { padding: 10px 6px; justify-content: center; }
   .layout[data-sidebar="collapsed"] .sb-scroll { padding: 10px 6px; }
   .layout[data-sidebar="collapsed"] .sb-link { justify-content: center; padding: 8px 4px; border-left-width: 0; }
