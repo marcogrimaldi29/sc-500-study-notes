@@ -35,7 +35,8 @@ Every page carries Mermaid diagrams, decision tables, configuration samples and 
 - **Mermaid diagrams** that re-render with the active theme
 - **Build-time syntax highlighting** with Shiki — no highlighter ships to the browser
 - Floating **Home** and **Back to top** buttons that appear on scroll, bottom right
-- Accessible by design: skip link, visible focus, semantic landmarks, reduced-motion support, print stylesheet
+- Accessible by design: skip link, visible focus, semantic landmarks, reduced-motion support, print stylesheet —
+  see the [accessibility statement](.github/ACCESSIBILITY.md)
 - Cookieless analytics via [Umami](https://umami.is/)
 
 ## 🗂️ Project Structure

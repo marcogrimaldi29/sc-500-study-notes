@@ -1,5 +1,5 @@
 ---
-import { PAGES } from '../data/site';
+import { PAGES, accentText } from '../data/site';
 import { href } from '../lib/urls';
 
 /**
@@ -20,6 +20,7 @@ const seed = PAGES.map((p) => ({
   url: href(p.slug),
   label: p.label,
   accent: p.accent,
+  accentText: accentText(p.accent),
 }));
 ---
 
@@ -47,12 +48,17 @@ const seed = PAGES.map((p) => ({
         aria-controls="search-results"
         aria-autocomplete="list"
       />
-      <button type="button" class="sm-close" id="search-close" aria-label="Close search">Esc</button>
+      <!-- The name starts with the visible "Esc", so speech-input users can say
+           what they see (WCAG 2.5.3). -->
+      <button type="button" class="sm-close" id="search-close" aria-label="Esc, close search">Esc</button>
     </div>
 
     <p class="sm-status" id="search-status" role="status" aria-live="polite"></p>
 
-    <ul class="sm-results" id="search-results" role="listbox" aria-label="Search results"></ul>
+    <!-- Out of the Tab order, as in the combobox pattern: the arrow keys in the
+         input move through the results and scroll each into view. Without
+         tabindex="-1", Chrome would make the scrolling list a tab stop. -->
+    <ul class="sm-results" id="search-results" role="listbox" aria-label="Search results" tabindex="-1"></ul>
 
     <div class="sm-foot">
       <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
@@ -69,11 +75,13 @@ const seed = PAGES.map((p) => ({
     url: string;
     label: string;
     accent: string;
+    accentText: string;
   }
   interface Record {
     url: string;
     label: string;
     accent: string;
+    accentText: string;
     heading: string;
     hash: string;
     text: string;
@@ -121,6 +129,7 @@ const seed = PAGES.map((p) => ({
           url: page.url,
           label: page.label,
           accent: page.accent,
+          accentText: page.accentText,
           heading: heading || page.label,
           hash,
           text: t,
@@ -248,11 +257,12 @@ const seed = PAGES.map((p) => ({
       active = (next + items.length) % items.length;
       items.forEach((li, i) => {
         const on = i === active;
+        const option = li.querySelector<HTMLAnchorElement>('[role="option"]')!;
         li.classList.toggle('active', on);
-        li.setAttribute('aria-selected', String(on));
+        option.setAttribute('aria-selected', String(on));
         if (on) {
           li.scrollIntoView({ block: 'nearest' });
-          input!.setAttribute('aria-activedescendant', li.id);
+          input!.setAttribute('aria-activedescendant', option.id);
         }
       });
     }
@@ -288,15 +298,22 @@ const seed = PAGES.map((p) => ({
         : `No match for “${query}”.`;
 
       hits.forEach((rec, i) => {
+        // The link itself is the option, so there is no interactive element
+        // nested inside one (WCAG 4.1.2). Focus stays in the input, which points
+        // at the active option with aria-activedescendant, so the options are
+        // kept out of the Tab order; a click or Enter still follows the link.
         const li = document.createElement('li');
         li.className = 'sm-hit';
-        li.id = `sm-hit-${i}`;
-        li.setAttribute('role', 'option');
-        li.setAttribute('aria-selected', 'false');
+        li.setAttribute('role', 'none');
         li.style.setProperty('--accent', rec.accent);
+        li.style.setProperty('--accent-text', rec.accentText);
 
         const a = document.createElement('a');
         a.href = rec.url + rec.hash;
+        a.id = `sm-hit-${i}`;
+        a.tabIndex = -1;
+        a.setAttribute('role', 'option');
+        a.setAttribute('aria-selected', 'false');
 
         const crumb = document.createElement('span');
         crumb.className = 'sm-crumb';

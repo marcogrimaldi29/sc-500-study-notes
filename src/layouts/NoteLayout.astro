@@ -3,7 +3,7 @@ import BaseLayout from './BaseLayout.astro';
 import OnThisPage from '../components/OnThisPage.astro';
 import Pager from '../components/Pager.astro';
 import Sidebar from '../components/Sidebar.astro';
-import { SITE, pageBySlug } from '../data/site';
+import { SITE, accentStyle, pageBySlug } from '../data/site';
 import { absolute } from '../lib/urls';
 
 interface Props {
@@ -54,7 +54,7 @@ const schema = [
     {/* .page is an inner grid so the outline can sit beside the prose on wide
         screens and drop between the title and the body on narrow ones, without
         the element existing twice in the DOM. */}
-    <main class="page" id="main" style={`--accent:${page.accent}`}>
+    <main class="page" id="main" style={accentStyle(page.accent)}>
       <header class="page-head">
         <div class="kicker">{page.badge}</div>
         <h1>{heading ?? page.label}</h1>
