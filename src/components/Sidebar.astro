@@ -1,5 +1,5 @@
 ---
-import { GROUP_LABELS, PAGES, SITE, type PageGroup } from '../data/site';
+import { GROUP_LABELS, PAGES, SITE, accentStyle, type PageGroup } from '../data/site';
 import { href } from '../lib/urls';
 
 /**
@@ -62,7 +62,7 @@ const groups = order.map((group) => ({
             <a
               class="sb-link"
               href={href(p.slug)}
-              style={`--accent:${p.accent}`}
+              style={accentStyle(p.accent)}
               aria-current={p.slug === current ? 'page' : undefined}
             >
               <span class="sb-rail" aria-hidden="true">

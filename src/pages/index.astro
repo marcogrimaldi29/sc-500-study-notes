@@ -4,7 +4,7 @@ import Callout from '../components/Callout.astro';
 import Mermaid from '../components/Mermaid.astro';
 import NavCard from '../components/NavCard.astro';
 import Sidebar from '../components/Sidebar.astro';
-import { PAGES, SITE, SKILL_PAGES, pageBySlug } from '../data/site';
+import { PAGES, SITE, SKILL_PAGES, accentStyle, pageBySlug } from '../data/site';
 import { absolute, href } from '../lib/urls';
 
 const cards = PAGES.filter((p) => p.slug !== '');
@@ -153,7 +153,7 @@ flowchart TB
           <div class="weight-list">
             {
               SKILL_PAGES.map((p) => (
-                <div class="weight-row" style={`--accent:${p.accent}`}>
+                <div class="weight-row" style={accentStyle(p.accent)}>
                   <div class="wr-top">
                     <span class="wr-name">{p.label}</span>
                     <span class="wr-pct">{p.weight}</span>
@@ -201,19 +201,19 @@ flowchart TB
 
         <h2 id="before-you-book" style="margin-bottom:6px">Before you book</h2>
         <div class="stat-grid">
-          <div class="stat" style="--accent:var(--s1)">
+          <div class="stat" style={accentStyle('var(--s1)')}>
             <div class="s-num">700</div>
             <div class="s-lbl">Score needed to pass (scaled to 1000)</div>
           </div>
-          <div class="stat" style="--accent:var(--s2)">
+          <div class="stat" style={accentStyle('var(--s2)')}>
             <div class="s-num">120</div>
             <div class="s-lbl">Minutes for the whole assessment</div>
           </div>
-          <div class="stat" style="--accent:var(--s3)">
+          <div class="stat" style={accentStyle('var(--s3)')}>
             <div class="s-num">4</div>
             <div class="s-lbl">Skill areas, all worth 20–30%</div>
           </div>
-          <div class="stat" style="--accent:var(--s5)">
+          <div class="stat" style={accentStyle('var(--s5)')}>
             <div class="s-num">1y</div>
             <div class="s-lbl">Renewal — free online assessment</div>
           </div>

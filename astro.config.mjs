@@ -14,7 +14,8 @@ export default defineConfig({
   },
   markdown: {
     shikiConfig: {
-      themes: { light: 'github-light', dark: 'github-dark' },
+      // Same pair as src/components/CodeBlock.astro, chosen for contrast.
+      themes: { light: 'github-light-high-contrast', dark: 'github-dark-default' },
     },
   },
   vite: {

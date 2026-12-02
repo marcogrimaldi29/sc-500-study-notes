@@ -17,11 +17,17 @@ interface Props {
 }
 
 const { code, caption } = Astro.props;
+
+// A stable id for the caption, derived from the diagram source, so the rendered
+// SVG can be labelled by it (see aria-labelledby below).
+let hash = 5381;
+for (const ch of code) hash = ((hash * 33) ^ ch.charCodeAt(0)) >>> 0;
+const captionId = `diagram-${hash.toString(36)}`;
 ---
 
 <figure class="figure">
   <pre class="mermaid">{code.trim()}</pre>
-  {caption && <figcaption>{caption}</figcaption>}
+  {caption && <figcaption id={captionId}>{caption}</figcaption>}
 </figure>
 
 <script>
@@ -86,6 +92,15 @@ const { code, caption } = Astro.props;
       } catch (err) {
         console.warn('Mermaid render failed', err);
       }
+
+      // Name each diagram after its caption, so a screen reader announces what
+      // the diagram shows before reading its boxes. Runs after every render,
+      // because a theme change replaces the SVG.
+      nodes.forEach((n) => {
+        const caption = n.closest('figure')?.querySelector('figcaption');
+        const svg = n.querySelector(':scope > svg');
+        if (caption?.id && svg) svg.setAttribute('aria-labelledby', caption.id);
+      });
 
       // Rendering changes the page height by tens of thousands of pixels, which
       // invalidates any anchor scroll the browser already performed.

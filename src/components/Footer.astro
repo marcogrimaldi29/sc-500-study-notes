@@ -67,12 +67,12 @@ const notePages = PAGES.filter((p) => p.slug !== '');
     </div>
 
     <div class="footer-col">
-      <h5>Study pages</h5>
+      <h2>Study pages</h2>
       {notePages.map((p) => <a href={href(p.slug)}>{p.label}</a>)}
     </div>
 
     <div class="footer-col">
-      <h5>Official resources</h5>
+      <h2>Official resources</h2>
       <a href={SITE.studyGuide} target="_blank" rel="noopener">SC-500 study guide</a>
       <a href={SITE.certPage} target="_blank" rel="noopener">Certification page</a>
       <a href={SITE.course} target="_blank" rel="noopener">Course SC-500T00-A</a>

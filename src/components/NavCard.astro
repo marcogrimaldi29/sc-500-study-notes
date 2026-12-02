@@ -1,4 +1,5 @@
 ---
+import { accentStyle } from '../data/site';
 import { href } from '../lib/urls';
 
 interface Props {
@@ -13,7 +14,7 @@ interface Props {
 const { slug, badge, title, accent, cta = 'Explore →' } = Astro.props;
 ---
 
-<a class="nav-card" href={href(slug)} style={`--accent:${accent}`}>
+<a class="nav-card" href={href(slug)} style={accentStyle(accent)}>
   <span class="nc-badge">{badge}</span>
   <h3>{title}</h3>
   <p><slot /></p>

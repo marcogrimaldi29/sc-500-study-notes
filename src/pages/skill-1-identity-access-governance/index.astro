@@ -270,7 +270,7 @@ const denyIfPublic = `{
   <div class="table-wrap">
     <table class="tbl t-teal">
       <thead>
-        <tr><th></th><th>App registration</th><th>Enterprise application</th></tr>
+        <tr><th><span class="visually-hidden">Aspect</span></th><th>App registration</th><th>Enterprise application</th></tr>
       </thead>
       <tbody>
         <tr><td>Object</td><td>Application object — the global definition</td><td>Service principal — the local instance in <em>this</em> tenant</td></tr>
@@ -331,7 +331,7 @@ const denyIfPublic = `{
   <div class="table-wrap">
     <table class="tbl t-teal">
       <thead>
-        <tr><th></th><th>System-assigned</th><th>User-assigned</th></tr>
+        <tr><th><span class="visually-hidden">Aspect</span></th><th>System-assigned</th><th>User-assigned</th></tr>
       </thead>
       <tbody>
         <tr><td>Lifecycle</td><td>Created with the resource, deleted with it</td><td>A standalone Azure resource with its own lifecycle</td></tr>
@@ -367,7 +367,7 @@ const denyIfPublic = `{
   <div class="table-wrap">
     <table class="tbl t-teal">
       <thead>
-        <tr><th></th><th>Key Vault Standard</th><th>Key Vault Premium</th><th>Managed HSM</th></tr>
+        <tr><th><span class="visually-hidden">Aspect</span></th><th>Key Vault Standard</th><th>Key Vault Premium</th><th>Managed HSM</th></tr>
       </thead>
       <tbody>
         <tr><td>Key protection</td><td>Software-protected, multi-tenant</td><td>HSM-backed, multi-tenant</td><td>Single-tenant, dedicated HSM pool</td></tr>
@@ -435,7 +435,7 @@ const denyIfPublic = `{
   <div class="table-wrap">
     <table class="tbl t-crimson">
       <thead>
-        <tr><th></th><th>Microsoft Defender for Key Vault</th><th>Secret scanning in Defender CSPM</th></tr>
+        <tr><th><span class="visually-hidden">Aspect</span></th><th>Microsoft Defender for Key Vault</th><th>Secret scanning in Defender CSPM</th></tr>
       </thead>
       <tbody>
         <tr><td>Question it answers</td><td>Is somebody <em>abusing</em> this vault right now?</td><td>Are there plaintext credentials lying around my estate?</td></tr>

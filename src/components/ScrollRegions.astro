@@ -1,0 +1,74 @@
+---
+/**
+ * Makes sideways-scrolling tables and diagrams reachable by keyboard.
+ *
+ * Wide comparison tables scroll horizontally on narrow screens, and so do the
+ * Mermaid figures, whose SVG keeps a minimum width rather than shrinking to
+ * unreadable text. Without a tab stop, someone who can't use a mouse or touch
+ * has no way to scroll them (WCAG 2.1.1). Shiki's highlighted <pre> already has
+ * tabindex="0", so code blocks need no help.
+ *
+ * Only containers that actually overflow become focusable, so wide screens get
+ * no extra tab stops. A table wrapper is labelled as a region after the table
+ * caption or the nearest heading, so a screen reader says what has received
+ * focus. A figure keeps its own role: it is already named by its figcaption.
+ * A ResizeObserver keeps this right as the window is resized, the font loads or
+ * the sidebar folds. Everything is also checked straight away on load and each
+ * time the diagrams finish rendering, so a figure never scrolls for a moment
+ * before it can take focus.
+ */
+---
+
+<script>
+  const SELECTOR = '.table-wrap, .figure';
+
+  function label(el: HTMLElement): string {
+    const caption = el.querySelector('caption')?.textContent?.trim();
+    if (caption) return caption;
+
+    let heading = '';
+    for (const h of document.querySelectorAll<HTMLElement>('main h2, main h3')) {
+      if (!(h.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)) break;
+      heading = h.textContent?.replace(/\s+/g, ' ').trim() ?? '';
+    }
+    return heading ? `Table: ${heading}` : 'Table';
+  }
+
+  function update(el: HTMLElement) {
+    const scrolls = el.scrollWidth > el.clientWidth + 1;
+    const managed = 'scrollRegion' in el.dataset;
+    const isFigure = el.matches('figure');
+
+    if (scrolls && !managed && !el.hasAttribute('tabindex')) {
+      el.dataset.scrollRegion = '';
+      el.tabIndex = 0;
+      if (!isFigure) {
+        el.setAttribute('role', 'region');
+        el.setAttribute('aria-label', label(el));
+      }
+    } else if (!scrolls && managed) {
+      delete el.dataset.scrollRegion;
+      el.removeAttribute('tabindex');
+      if (!isFigure) {
+        el.removeAttribute('role');
+        el.removeAttribute('aria-label');
+      }
+    }
+  }
+
+  const containers = Array.from(document.querySelectorAll<HTMLElement>(SELECTOR));
+  const updateAll = () => containers.forEach(update);
+
+  const observer = new ResizeObserver((entries) => {
+    for (const entry of entries) update(entry.target as HTMLElement);
+  });
+  containers.forEach((el) => observer.observe(el));
+
+  updateAll();
+  window.addEventListener('load', updateAll);
+  // Mermaid swaps each diagram's text for an SVG with a minimum width, which
+  // changes how far the figure scrolls without changing the figure's own size,
+  // so the observer alone would not see it. Mermaid.astro fires this event
+  // after every render, including the re-render on a theme change.
+  window.addEventListener('sc500:diagramsrendered', updateAll);
+</script>
