@@ -53,7 +53,8 @@ instead, starting it with **"Security: SC-500 Study Notes"** so it's easy to spo
 - **HTTP response headers set by GitHub Pages.** The repo can't change them.
 - **Automated scanner output** with no demonstrated impact on this site.
 - **An insecure pattern in the notes**, such as a command or JSON sample that grants a broader role or scope than the
-  task needs. That's a content issue, so it's welcome as a public issue — see the [contributing guide](CONTRIBUTING.md).
+  task needs. That's a content issue, so it's welcome as a public issue — see the
+  [contributing guide](https://github.com/marcogrimaldi29/sc-500-study-notes/blob/main/.github/CONTRIBUTING.md).
 
 ## ⏱️ What to Expect
 
