@@ -10,13 +10,16 @@ node_modules/
 
 # Environment
 .env
-.env.production
+.env.*
 
 # OS / editor noise
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
+
+# Logs
+*.log
 
 # Personal brief for this build — kept local, not part of the published notes
 instructions.md
