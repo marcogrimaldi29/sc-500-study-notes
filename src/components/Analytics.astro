@@ -10,6 +10,9 @@
  *
  * The guard string is assembled from two halves so the build-time replacement
  * only ever touches the real placeholder, never the comparison value.
+ *
+ * data-domains keeps the tracker silent on any host but marcogrimaldi29.com, so
+ * forks, copies and local previews cannot send visits under this ID.
  */
 ---
 
@@ -23,6 +26,7 @@
     s.defer = true;
     s.src = 'https://cloud.umami.is/script.js';
     s.setAttribute('data-website-id', id);
+    s.setAttribute('data-domains', 'marcogrimaldi29.com');
     document.head.appendChild(s);
   })();
 </script>
